@@ -1,0 +1,101 @@
+:root{
+  --bg:#0b0c0d;--cd:#1b1e21;--cd2:#24272b;--tx:#f2f3f5;--mu:#8b9099;--ln:#2a2d33;
+  --bl:#42a0ee;--rd:#e63232;--gr:#dcdcdc;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--cd);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--cd);display:flex;align-items:center;gap:10px;height:52px;padding:0 16px}
+header b{font-size:18px;font-weight:500}
+#geri{font-size:32px;line-height:1;padding-right:4px;visibility:hidden}
+body.detay #geri{visibility:visible}
+main{max-width:480px;margin:0 auto;background:var(--cd);min-height:calc(100vh - 52px)}
+
+/* Maç listesi */
+.gun{background:var(--cd2);color:var(--mu);font-size:13px;padding:8px 16px}
+.mac{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--ln)}
+.mac .d{width:34px;font-size:12px;color:var(--mu)}
+.mac .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.mac .t.e{text-align:right}
+.mac .s{min-width:52px;text-align:center;font-weight:700;font-size:15px}
+.bos{color:var(--mu);text-align:center;padding:48px 16px}
+
+/* Maç başlığı */
+.ust{padding:16px 16px 18px;text-align:center;border-bottom:1px solid var(--ln)}
+.ust small{color:var(--mu);font-size:12px}
+.tak{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:14px}
+.k{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;min-width:0}
+.k span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.arma{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;border:3px solid;background:var(--cd2);overflow:hidden}
+.arma img{width:100%;height:100%;object-fit:contain}
+.k.e .arma{border-color:var(--bl)}.k.d .arma{border-color:var(--rd)}
+.skor{font-size:34px;font-weight:700;letter-spacing:1px}
+.ms{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+
+/* İstatistik satırı — Mackolik görünümü */
+.is{padding:6px 17px 24px}
+.st{padding-top:17px}
+.ust-s{display:grid;grid-template-columns:80px 1fr 80px;align-items:center;text-align:center}
+.l{font-size:14px}
+.v{justify-self:start;min-width:36px;padding:4px 8px;border-radius:5px;font-size:14px;text-align:center}
+.v.e{justify-self:end}
+.v.pb{background:var(--bl)}.v.pr{background:var(--rd)}
+.b{display:flex;height:7px;border-radius:4px;overflow:hidden;margin-top:8px;background:var(--gr)}
+.b.kalin{height:14px;border-radius:7px}
+.b i{background:var(--bl)}
+.b u{flex:1;background:var(--rd)}
+.b.z i,.b.z u{display:none}
+
+/* Sekmeler */
+.tabs{display:flex;border-bottom:1px solid var(--ln)}
+.tabs a{flex:1;text-align:center;padding:13px;color:var(--mu);border-bottom:3px solid transparent}
+.tabs a.on{color:var(--tx);border-bottom-color:var(--bl)}
+.mu{color:var(--mu)}
+.bas{margin:0;background:var(--cd2);color:var(--mu);font-weight:400;font-size:13px;padding:8px 16px}
+.mac .ik{font-size:12px;white-space:nowrap}
+
+/* Reyting */
+.rt{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:8px;color:#fff;line-height:1.35}
+.rb{background:#2c7be5}.rg{background:#2fb36a}.ro{background:#f0a020}.rr{background:#e63232}
+.rt.mo{box-shadow:0 0 0 2px #f5c518}
+
+/* Saha */
+.saha{position:relative;margin:12px;aspect-ratio:100/150;background:linear-gradient(#2e7d4f,#27704a);border-radius:10px;overflow:hidden}
+.saha::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid #ffffff55}
+.saha::after{content:"";position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border:2px solid #ffffff55;border-radius:50%}
+.oy{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:64px;font-size:11px;z-index:1}
+.oy .no{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;background:var(--bl);color:#fff}
+.oy.dep .no{background:var(--rd)}
+.oy em{font-style:normal;margin-top:3px;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2px #000}
+.oy .rt{position:absolute;top:-6px;right:2px}
+.oy .ik{position:absolute;top:-8px;left:2px;font-size:11px}
+
+/* Oyuncu paneli */
+.ort{position:fixed;inset:0;background:#000a;z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:var(--cd);border-radius:16px 16px 0 0;z-index:21;max-height:82vh;overflow:auto;padding:16px 17px calc(20px + env(safe-area-inset-bottom,0px))}
+.sb{display:flex;align-items:center;gap:12px}
+.sheet h5{margin:16px 0 2px;font-size:13px;font-weight:500;color:var(--mu)}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
+.mo-t{color:#f5c518;margin:8px 0 0}
+.btn{display:block;text-align:center;margin-top:16px;padding:12px;border-radius:8px;background:var(--bl);color:#fff;font-weight:500}
+
+/* Oyuncu profili */
+.ozet{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ln);border-bottom:1px solid var(--ln)}
+.ozet div{background:var(--cd);padding:12px 4px;text-align:center}
+.ozet b{display:block;font-size:18px}
+.ozet span{color:var(--mu);font-size:12px}
+
+/* Maç detayı: telefonda sekmeler, geniş ekranda kadro ve istatistik yan yana */
+.iki.s-ist .p-kad,.iki.s-kadro .p-ist{display:none}
+@media (min-width:900px){
+  main:has(.iki){max-width:980px}
+  .iki{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .iki .tabs{display:none}
+  .iki .p-ist,.iki .p-kad{display:block!important}
+  .iki .p-kad{order:-1}
+}
